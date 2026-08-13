@@ -1,5 +1,5 @@
 import Profile from "@/components/Profile";
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import DarkModeToggle from "@/components/DarkModeToggle";
 import { profile, links } from "@/data/profile";
 
@@ -13,11 +13,7 @@ export default function Home() {
           bio={profile.bio}
           avatarUrl={profile.avatarUrl}
         />
-        <div className="flex flex-col gap-5">
-          {links.map((link) => (
-            <LinkCard key={link.id} {...link} />
-          ))}
-        </div>
+        <LinkList links={links} />
       </main>
     </div>
   );

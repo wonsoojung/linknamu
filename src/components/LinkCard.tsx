@@ -2,8 +2,14 @@
 
 import type { LinkItem } from "@/data/profile";
 
-export default function LinkCard({ id, title, url }: LinkItem) {
+type LinkCardProps = LinkItem & {
+  clickCount: number;
+  onLinkClick: () => void;
+};
+
+export default function LinkCard({ id, title, url, clickCount, onLinkClick }: LinkCardProps) {
   const handleClick = () => {
+    onLinkClick();
     fetch("/api/click", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -18,13 +24,16 @@ export default function LinkCard({ id, title, url }: LinkItem) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className="block w-full rounded-xl border px-5 py-4 text-center font-medium transition-colors hover:opacity-80"
+      className="flex w-full items-center justify-between rounded-xl border px-5 py-4 font-medium transition-colors hover:opacity-80"
       style={{
         backgroundColor: "var(--card)",
         borderColor: "var(--card-border)",
       }}
     >
-      {title}
+      <span className="flex-1 text-center">{title}</span>
+      <span className="text-xs" style={{ color: "var(--muted)" }}>
+        {clickCount}회
+      </span>
     </a>
   );
 }
